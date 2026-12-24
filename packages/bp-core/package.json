@@ -5,5 +5,12 @@
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js"
-  }
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  } 
 }
