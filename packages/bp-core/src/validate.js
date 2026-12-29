@@ -20,6 +20,10 @@ export function validateReading(reading, now = new Date()) {
   // 1 and 2: range checks
   checkRange("systolic", systolic, errors);
   checkRange("diastolic", diastolic, errors);
+  if (takenAt === undefined || takenAt === null || takenAt === "") {
+    errors.push("takenAt is required");
+  }
+
   if (pulse !== undefined && pulse !== null) {
     checkRange("pulse", pulse, errors);
   }

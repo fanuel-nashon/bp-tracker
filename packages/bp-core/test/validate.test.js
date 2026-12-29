@@ -38,4 +38,10 @@ describe("validateReading", () => {
         expect(result.valid).toBe(false);
         expect(result.errors).toContain("takenAt must be a valid date");
     });
+
+    it("takenAt is required", () => {
+        const result = validateReading({ ...good, takenAt: "" }, NOW);
+        expect(result.valid).toBe(false);
+        expect(result.errors).toContain("takenAt is required");
+    });
 });
